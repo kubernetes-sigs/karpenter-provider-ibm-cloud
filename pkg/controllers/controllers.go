@@ -206,7 +206,7 @@ func NewControllers(
 	}
 
 	// Add instance type controller
-	if instanceTypeCtrl, err := providersinstancetype.NewController(ctx, unavailableOfferings); err != nil {
+	if instanceTypeCtrl, err := providersinstancetype.NewController(instanceTypeProvider); err != nil {
 		logger.Error(err, "failed to create instance type controller")
 	} else {
 		controllers = append(controllers, instanceTypeCtrl)
