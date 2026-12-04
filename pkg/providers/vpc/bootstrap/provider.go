@@ -45,12 +45,12 @@ import (
 type VPCBootstrapProvider struct {
 	client           *ibm.Client
 	k8sClient        kubernetes.Interface
-	kubeClient       client.Client
+	kubeClient       client.Reader
 	vpcClientManager *vpcclient.Manager
 }
 
 // NewVPCBootstrapProvider creates a new VPC bootstrap provider
-func NewVPCBootstrapProvider(client *ibm.Client, k8sClient kubernetes.Interface, kubeClient client.Client) *VPCBootstrapProvider {
+func NewVPCBootstrapProvider(client *ibm.Client, k8sClient kubernetes.Interface, kubeClient client.Reader) *VPCBootstrapProvider {
 	return &VPCBootstrapProvider{
 		client:           client,
 		vpcClientManager: vpcclient.NewManager(client, constants.DefaultVPCClientCacheTTL),

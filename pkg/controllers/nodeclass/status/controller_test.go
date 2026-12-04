@@ -1263,7 +1263,7 @@ func TestValidateZoneSubnetCompatibility(t *testing.T) {
 				// Should not be called due to cache hit
 			},
 			setupCache: func(c *cache.Cache) {
-				c.SetWithTTL("subnet-zone-subnet-12345", "us-south-1", 15*time.Minute)
+				c.SetWithTTL("subnet-zone-us-south-subnet-12345", "us-south-1", 15*time.Minute)
 			},
 			expectedError: "",
 		},
@@ -1275,7 +1275,7 @@ func TestValidateZoneSubnetCompatibility(t *testing.T) {
 				// Should not be called due to cache hit
 			},
 			setupCache: func(c *cache.Cache) {
-				c.SetWithTTL("subnet-zone-subnet-12345", "us-south-2", 15*time.Minute)
+				c.SetWithTTL("subnet-zone-us-south-subnet-12345", "us-south-2", 15*time.Minute)
 			},
 			expectedError: "subnet subnet-12345 is in zone us-south-2, but requested zone is us-south-1",
 		},
