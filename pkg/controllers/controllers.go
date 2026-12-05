@@ -278,5 +278,8 @@ func RegisterBootstrapController(mgr manager.Manager, factory *providers.Provide
 	if err := bootstrapCtrl.SetupWithManager(mgr); err != nil {
 		return fmt.Errorf("setting up bootstrap token controller: %w", err)
 	}
+	if err := bootstrap.NewCSRController(mgr, factory).SetupWithManager(mgr); err != nil {
+		return fmt.Errorf("setting up verified CSR controller: %w", err)
+	}
 	return nil
 }
